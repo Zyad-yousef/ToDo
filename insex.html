@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Tasks</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main class="app">
+      <header class="app-header">
+        <h1>Tasks</h1>
+        <p class="summary" id="summary" aria-live="polite"></p>
+        <div
+          class="progress"
+          role="progressbar"
+          aria-label="Completed tasks"
+          aria-valuemin="0"
+          aria-valuemax="100"
+          aria-valuenow="0"
+          id="progress"
+        >
+          <span class="progress-fill" id="progress-fill"></span>
+        </div>
+      </header>
+
+      <form class="add-form" id="add-form" autocomplete="off" novalidate>
+        <label class="visually-hidden" for="new-task">New task</label>
+        <input
+          type="text"
+          id="new-task"
+          name="task"
+          maxlength="200"
+          placeholder="What needs doing?"
+          aria-describedby="form-error"
+        />
+        <button type="submit" class="btn btn-primary">Add task</button>
+      </form>
+      <p class="form-error" id="form-error" role="alert" hidden></p>
+
+      <nav class="filters" aria-label="Filter tasks">
+        <button
+          type="button"
+          class="filter is-active"
+          data-filter="all"
+          aria-pressed="true"
+        >
+          All
+        </button>
+        <button
+          type="button"
+          class="filter"
+          data-filter="active"
+          aria-pressed="false"
+        >
+          Active
+        </button>
+        <button
+          type="button"
+          class="filter"
+          data-filter="completed"
+          aria-pressed="false"
+        >
+          Completed
+        </button>
+      </nav>
+
+      <ul class="task-list" id="task-list"></ul>
+      <p class="empty" id="empty" hidden></p>
+
+      <footer class="app-footer">
+        <span id="count"></span>
+        <button type="button" class="btn btn-ghost" id="clear-completed">
+          Clear completed
+        </button>
+      </footer>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>
